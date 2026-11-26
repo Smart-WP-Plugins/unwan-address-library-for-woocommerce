@@ -2,14 +2,14 @@
 Contributors: smartwpplugins, jeetsaha86
 Tags: woocommerce, address book, multiple addresses, checkout, checkout block
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Requires Plugins: woocommerce
 WC requires at least: 9.7
-WC tested up to: 11.0.1
+WC tested up to: 11.3.1
 
 One easy address book for WooCommerce. Customers save an address once and use it everywhere — at checkout and in their account.
 
@@ -157,6 +157,12 @@ It's kept by default. If you'd rather everything be removed, there's a setting f
 
 == Changelog ==
 
+= 1.1.1 =
+
+* Tested with WordPress 7.2 and WooCommerce 11.3.
+* Fixed a deprecation notice on PHP 8.6 ("Declaring class constant called 'namespace' is deprecated"), logged on every page load while debugging is on.
+* The checkout blocks now use WordPress's own copy of React's JSX runtime instead of bundling one, so they keep working when WordPress moves to React 19. WordPress.org's Plugin Check reported the bundled copy as an error.
+
 = 1.1.0 =
 
 * New: staff can fill an order's billing or shipping address from the customer's saved addresses. A "Saved addresses" dropdown appears on the admin order screen as soon as a customer is chosen, on new and existing orders, and updates when the customer changes. Choosing an address only fills the order: nothing is added to the address book and the customer's default addresses don't change. Addresses in countries the store doesn't sell or ship to are left out, and the dropdown can be turned off in the settings.
@@ -243,6 +249,10 @@ It's kept by default. If you'd rather everything be removed, there's a setting f
 * General performance improvements.
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+
+Compatible with WordPress 7.2, WooCommerce 11.3 and PHP 8.6.
 
 = 1.1.0 =
 

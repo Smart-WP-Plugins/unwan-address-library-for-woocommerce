@@ -22,7 +22,7 @@ final class BlocksController {
 	/**
 	 * Store API extension namespace.
 	 */
-	private const NAMESPACE = 'unwan';
+	private const EXTENSION_NAMESPACE = 'unwan';
 
 	/**
 	 * Address repository.
@@ -165,7 +165,7 @@ final class BlocksController {
 		woocommerce_store_api_register_endpoint_data(
 			array(
 				'endpoint'        => CheckoutSchema::IDENTIFIER,
-				'namespace'       => self::NAMESPACE,
+				'namespace'       => self::EXTENSION_NAMESPACE,
 				'data_callback'   => array( $this, 'extension_data' ),
 				'schema_callback' => array( $this, 'extension_schema' ),
 				'schema_type'     => ARRAY_A,
@@ -241,8 +241,8 @@ final class BlocksController {
 		}
 
 		$extensions = (array) $request->get_param( 'extensions' );
-		$extension  = isset( $extensions[ self::NAMESPACE ] )
-			? (array) $extensions[ self::NAMESPACE ]
+		$extension  = isset( $extensions[ self::EXTENSION_NAMESPACE ] )
+			? (array) $extensions[ self::EXTENSION_NAMESPACE ]
 			: array();
 
 		foreach ( array( 'billing', 'shipping' ) as $type ) {
